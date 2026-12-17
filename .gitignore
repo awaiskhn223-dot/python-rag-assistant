@@ -5,6 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 data/chroma/
 data/*.pkl
-data/*.jsonl
 chroma_db/
 data/embeddings.npy
