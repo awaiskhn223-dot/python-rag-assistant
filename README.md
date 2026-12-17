@@ -5,12 +5,14 @@ GitHub: https://github.com/awaiskhn223-dot/python-rag-assistant
 
 This app answers Python questions from my own data file. It shows sources with every answer. If the answer is not in my data, it says "I don't know". It does not make fake answers.
 
-How it works:
-- It uses hybrid search. This means it searches in two ways at the same time: one search understands the meaning of the question, and the other search finds exact words
-- It mixes both search results and picks the best ones
-- It checks if the search result is good or not
-- If it is not good, it tries again with a better question
-- Then it gives the final answer with sources
+Tech used:
+- Hybrid search: Chroma vector search + BM25 keyword search
+- RRF to mix both results
+- Cross-encoder reranker to pick best results
+- LangGraph agent: check result, rewrite question, answer or refuse
+- Groq LLM: openai/gpt-oss-20b
+- RAGAS score: Faithfulness 0.936, Context Precision 0.954, Context Recall 1.0
+
 
 Try this: "How do I merge two dictionaries?"
 Try this: "What is capital of Pakistan?" It will say I don't know. This is correct.
